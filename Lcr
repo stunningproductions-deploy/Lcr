@@ -1,0 +1,30 @@
+import React, { useState } from "react"; import { Button } from "@/components/ui/button"; import { Card, CardContent } from "@/components/ui/card";
+
+const diceSides = ["L", "R", "C", "•", "•", "•"];
+
+export default function DiceGame() { const [numDice, setNumDice] = useState(1); const [results, setResults] = useState([]);
+
+const rollDice = () => { const rolled = Array.from({ length: numDice }, () => { const side = diceSides[Math.floor(Math.random() * diceSides.length)]; return side; }); setResults(rolled); };
+
+return ( <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-gray-900 to-gray-700 text-white p-6"> <Card className="bg-gray-800 text-center shadow-xl p-6 rounded-2xl w-full max-w-md"> <h1 className="text-3xl font-bold mb-4">🎲 LRC Dice Roller</h1>
+
+<div className="flex justify-center gap-3 mb-4">
+      {[1, 2, 3].map((n) => (
+        <Button
+          key={n}
+          variant={numDice === n ? "default" : "outline"}
+          onClick={() => setNumDice(n)}
+        >
+          {n} Die{n > 1 ? "s" : ""}
+        </Button>
+      ))}
+    </div>
+
+    <Button className="w-full mb-4 text-lg" onClick={rollDice}>
+      Roll Dice
+    </Button>
+
+    {results.length > 0 && (
+      <CardContent className="flex justify-center gap-4 text-5xl mt-4">
+        {results.map((res, i) => (
+          <span key={i}>{
